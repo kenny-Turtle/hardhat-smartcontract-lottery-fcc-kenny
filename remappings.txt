@@ -1,0 +1,2 @@
+# 将 Chainlink 源码中带版本号的导入路径，映射到本地实际路径
+@openzeppelin/contracts@4.9.6/=node_modules/@openzeppelin/contracts/
