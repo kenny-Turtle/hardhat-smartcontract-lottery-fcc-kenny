@@ -27,6 +27,7 @@ module.exports = {
       accounts: [PRIVATE_KEY], // 部署账户私钥
       chainId: 11155111, // Sepolia链ID（固定）
       blockConfirmations: 6, // 部署后等待6个区块确认（确保上链）
+      timeout: 120000,
     },
     // 本地网络（npx hardhat node启动）
     localhost: {

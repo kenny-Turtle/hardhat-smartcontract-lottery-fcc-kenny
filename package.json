@@ -4,7 +4,8 @@
   "main": "index.js",
   "license": "MIT",
   "scripts": {
-    "test:single": "bash -c 'hardhat test --network ganache --grep \"$1\"' -"
+    "test:single": "bash -c 'hardhat test --network ganache --grep \"$1\"' -",
+    "test:lh:single": "bash -c 'hardhat test --network localhost --grep \"$1\"' -"
   },
   "devDependencies": {
     "@nomiclabs/hardhat-ethers": "^2.2.3",

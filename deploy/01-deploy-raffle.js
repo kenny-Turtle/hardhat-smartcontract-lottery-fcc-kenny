@@ -18,9 +18,9 @@ module.exports = async ({ getNamedAccounts, deployments }) => {
     let vrfCoordinatorV2_5MockContract
     if (developmentChains.includes(network.name)) {
         log("部署到本地")
-        vrfCoordinatorV2_5Mock = await deployments.get("VRFCoordinatorV2_5Mock")
-        log(`VRFCoordinatorV2_5Mock 地址: ${vrfCoordinatorV2_5Mock.address}`)
-        vrfCoordinatorV2Address = vrfCoordinatorV2_5Mock.address
+        vrfCoordinatorV2_5MockContract = await deployments.get("VRFCoordinatorV2_5Mock")
+        log(`VRFCoordinatorV2_5Mock 地址: ${vrfCoordinatorV2_5MockContract.address}`)
+        vrfCoordinatorV2Address = vrfCoordinatorV2_5MockContract.address
 
         const signer = await hre.ethers.getSigner(deployer) // 用部署者账户作为签名器
         log(`部署者地址: ${signer.address}`)
@@ -95,6 +95,9 @@ module.exports = async ({ getNamedAccounts, deployments }) => {
         log("本地网络，添加Raffle合约为VRFCoordinatorV2_5Mock的消费者")
         log(`vrfCoordinatorV2_5MockContract 地址: ${vrfCoordinatorV2_5MockContract.address}`)
         await vrfCoordinatorV2_5MockContract.addConsumer(subscriptionId, raffle.address)
+        // 验证余额
+        const subscription=await vrfCoordinatorV2_5MockContract.getSubscription(subscriptionId);
+        log(`订阅状态: 余额=${ethers.utils.formatEther(subscription.balance)} ETH, 消费者数量=${subscription.consumers.length}`)
     } else {
         log(`⚠️  测试网需手动操作：`)
         log(`1. 打开 Chainlink VRF UI: https://vrf.chain.link/sepolia/${subscriptionId}`)

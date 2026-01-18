@@ -129,16 +129,19 @@ contract Raffle is VRFConsumerBaseV2Plus, AutomationCompatibleInterface {
             );
         }
         s_raffleState = RaffleState.CALCULATING;
-        VRFV2PlusClient.RandomWordsRequest memory request = VRFV2PlusClient.RandomWordsRequest({
-            keyHash: i_gasLane,
-            subId: i_subscriptionId,      
-            requestConfirmations: REQUEST_CONFIRMATIONS, 
-            callbackGasLimit: i_callbackGasLimit,        
-            numWords: NUM_WORDS,                   
-            extraArgs: VRFV2PlusClient._argsToBytes(
-                VRFV2PlusClient.ExtraArgsV1({nativePayment: true})
-            )
-        });
+        VRFV2PlusClient.RandomWordsRequest memory request = VRFV2PlusClient
+            .RandomWordsRequest({
+                keyHash: i_gasLane,
+                subId: i_subscriptionId,
+                requestConfirmations: REQUEST_CONFIRMATIONS,
+                callbackGasLimit: i_callbackGasLimit,
+                numWords: NUM_WORDS,
+                extraArgs: ""
+            });
+        // extraArgs: VRFV2PlusClient._argsToBytes(
+        //     VRFV2PlusClient.ExtraArgsV1({nativePayment: true})
+        // )
+        console.log("Requesting random words, subId:", i_subscriptionId);
         // 调用requestRandomWords（只传1个结构体参数）
         uint256 requestId = i_vrfCoordinator.requestRandomWords(request);
         emit RequestedRaffleWinner(requestId);
@@ -152,12 +155,6 @@ contract Raffle is VRFConsumerBaseV2Plus, AutomationCompatibleInterface {
         uint256,
         /* requestId */ uint256[] calldata randomWords
     ) internal override {
-        // s_players size 10
-        // randomNumber 202
-        // 202 % 10 ? what's doesn't divide evenly into 202?
-        // 20 * 10 = 200
-        // 2
-        // 202 % 10 = 2
         uint256 indexOfWinner = randomWords[0] % s_players.length;
         address payable recentWinner = s_players[indexOfWinner];
         s_recentWinner = recentWinner;
